@@ -7,7 +7,13 @@
     <loc>https://cakepanit.com/about/</loc>
   </url>
   <url>
+    <loc>https://cakepanit.com/archives/</loc>
+  </url>
+  <url>
     <loc>https://cakepanit.com/categories/</loc>
+  </url>
+  <url>
+    <loc>https://cakepanit.com/link/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/forward/91db5a91.html</loc>
@@ -462,9 +468,6 @@
     <lastmod>2019-04-03</lastmod>
   </url>
   <url>
-    <loc>https://cakepanit.com/link/</loc>
-  </url>
-  <url>
     <loc>https://cakepanit.com/minecraft/</loc>
   </url>
   <url>
@@ -477,19 +480,22 @@
     <loc>https://cakepanit.com/status/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/archives/</loc>
-  </url>
-  <url>
     <loc>https://cakepanit.com/tags/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/categories/DEV/</loc>
+    <loc>https://cakepanit.com/categories/DBA/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/categories/OPS/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/categories/DBA/</loc>
+    <loc>https://cakepanit.com/categories/DEV/</loc>
+  </url>
+  <url>
+    <loc>https://cakepanit.com/protocol/comment/</loc>
+  </url>
+  <url>
+    <loc>https://cakepanit.com/protocol/copyright/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/page/2/</loc>
@@ -505,12 +511,6 @@
   </url>
   <url>
     <loc>https://cakepanit.com/page/6/</loc>
-  </url>
-  <url>
-    <loc>https://cakepanit.com/protocol/copyright/</loc>
-  </url>
-  <url>
-    <loc>https://cakepanit.com/protocol/comment/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/toolbox/format/</loc>
@@ -532,9 +532,6 @@
   </url>
   <url>
     <loc>https://cakepanit.com/tags/Apollo/</loc>
-  </url>
-  <url>
-    <loc>https://cakepanit.com/tags/BF16/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/CNI/</loc>
@@ -564,22 +561,22 @@
     <loc>https://cakepanit.com/tags/GORM/</loc>
   </url>
   <url>
+    <loc>https://cakepanit.com/tags/GPU/</loc>
+  </url>
+  <url>
     <loc>https://cakepanit.com/tags/Gin/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/Git/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/GPU/</loc>
-  </url>
-  <url>
     <loc>https://cakepanit.com/tags/GitLab/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/Golang/</loc>
+    <loc>https://cakepanit.com/tags/Helm%20v3/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/Helm%20v3/</loc>
+    <loc>https://cakepanit.com/tags/Golang/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/JumpServer/</loc>
@@ -612,6 +609,9 @@
     <loc>https://cakepanit.com/tags/MySQL/</loc>
   </url>
   <url>
+    <loc>https://cakepanit.com/tags/BF16/</loc>
+  </url>
+  <url>
     <loc>https://cakepanit.com/tags/Nginx/</loc>
   </url>
   <url>
@@ -624,9 +624,6 @@
     <loc>https://cakepanit.com/tags/OPENVPN/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/OPS/</loc>
-  </url>
-  <url>
     <loc>https://cakepanit.com/tags/PAM/</loc>
   </url>
   <url>
@@ -634,6 +631,9 @@
   </url>
   <url>
     <loc>https://cakepanit.com/tags/Prometheus/</loc>
+  </url>
+  <url>
+    <loc>https://cakepanit.com/tags/OPS/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/RAID/</loc>
@@ -690,10 +690,10 @@
     <loc>https://cakepanit.com/tags/place/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/preseed/</loc>
+    <loc>https://cakepanit.com/tags/reflect/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/reflect/</loc>
+    <loc>https://cakepanit.com/tags/preseed/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/tools/</loc>
@@ -720,6 +720,9 @@
     <loc>https://cakepanit.com/tags/%E5%8D%8F%E7%A8%8B/</loc>
   </url>
   <url>
+    <loc>https://cakepanit.com/tags/%E5%9E%82%E7%9B%B4%E6%8B%86%E5%88%86/</loc>
+  </url>
+  <url>
     <loc>https://cakepanit.com/tags/%E5%8F%8D%E5%B0%84/</loc>
   </url>
   <url>
@@ -729,16 +732,10 @@
     <loc>https://cakepanit.com/tags/%E5%A0%A1%E5%9E%92%E6%9C%BA/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/%E5%9E%82%E7%9B%B4%E6%8B%86%E5%88%86/</loc>
-  </url>
-  <url>
-    <loc>https://cakepanit.com/tags/%E5%A4%9A%E8%A1%A8%E8%81%94%E6%9F%A5/</loc>
-  </url>
-  <url>
     <loc>https://cakepanit.com/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/%E5%BC%A0%E9%87%8F/</loc>
+    <loc>https://cakepanit.com/tags/%E5%A4%9A%E8%A1%A8%E8%81%94%E6%9F%A5/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/%E5%AE%B9%E5%99%A8%E7%BC%96%E6%8E%92/</loc>
@@ -756,13 +753,16 @@
     <loc>https://cakepanit.com/tags/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%BC%98%E5%8C%96/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/%E6%95%B0%E6%8D%AE%E6%8C%81%E4%B9%85%E5%8C%96/</loc>
+    <loc>https://cakepanit.com/tags/%E5%BC%A0%E9%87%8F/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/%E6%97%A0%E4%BA%BA%E5%BA%94%E7%AD%94/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86/</loc>
+  </url>
+  <url>
+    <loc>https://cakepanit.com/tags/%E6%95%B0%E6%8D%AE%E6%8C%81%E4%B9%85%E5%8C%96/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96/</loc>
@@ -786,10 +786,10 @@
     <loc>https://cakepanit.com/tags/%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/</loc>
+    <loc>https://cakepanit.com/tags/%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/tags/%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB/</loc>
+    <loc>https://cakepanit.com/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/%E8%B0%83%E5%BA%A6%E7%AD%96%E7%95%A5/</loc>
