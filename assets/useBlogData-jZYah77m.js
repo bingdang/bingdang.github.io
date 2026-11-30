@@ -1,0 +1,1 @@
+import{o as e}from"./runtime-core.esm-bundler-BmIkiPIE.js";import{h as t}from"./app-Dij-7tZ7.js";function n(){let n=e=>{let n={};return t.forEach(t=>{new Set(e(t)).forEach(e=>{n[e]=(n[e]||0)+1})}),Object.entries(n).map(([e,t])=>({name:e,count:t})).sort((e,t)=>t.count-e.count)};return{categories:e(()=>n(e=>e.categories||[])),tags:e(()=>n(e=>e.tags||[]))}}export{n as t};
