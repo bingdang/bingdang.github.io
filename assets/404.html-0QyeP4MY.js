@@ -1,1 +1,0 @@
-import{E as e,s as t,u as n}from"./runtime-core.esm-bundler-BmIkiPIE.js";import{l as r}from"./app-DB1FFB_r.js";var i=JSON.parse(`{"path":"/404.html","title":"","lang":"zh-CN","frontmatter":{"layout":"NotFound"}}`),a={name:`404.html.vue`};function o(r,i,a,o,s,c){return e(),n(`div`,null,[t(`p`,null,`404 Not Found`)])}var s=r(a,[[`render`,o]]);export{i as _pageData,s as default};

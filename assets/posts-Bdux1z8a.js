@@ -1,0 +1,1 @@
+function e(e){return[...e].sort((e,t)=>(Date.parse(t.date)||0)-(Date.parse(e.date)||0))}export{e as t};
