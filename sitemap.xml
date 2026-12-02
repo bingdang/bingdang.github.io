@@ -13,9 +13,6 @@
     <loc>https://cakepanit.com/categories/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/link/</loc>
-  </url>
-  <url>
     <loc>https://cakepanit.com/forward/91db5a91.html</loc>
     <lastmod>2022-04-04</lastmod>
   </url>
@@ -468,6 +465,9 @@
     <lastmod>2019-04-03</lastmod>
   </url>
   <url>
+    <loc>https://cakepanit.com/link/</loc>
+  </url>
+  <url>
     <loc>https://cakepanit.com/minecraft/</loc>
   </url>
   <url>
@@ -498,19 +498,19 @@
     <loc>https://cakepanit.com/page/3/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/page/5/</loc>
+    <loc>https://cakepanit.com/page/4/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/page/4/</loc>
+    <loc>https://cakepanit.com/page/5/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/page/6/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/protocol/copyright/</loc>
+    <loc>https://cakepanit.com/protocol/comment/</loc>
   </url>
   <url>
-    <loc>https://cakepanit.com/protocol/comment/</loc>
+    <loc>https://cakepanit.com/protocol/copyright/</loc>
   </url>
   <url>
     <loc>https://cakepanit.com/tags/ACID/</loc>

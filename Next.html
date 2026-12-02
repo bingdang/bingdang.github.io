@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<!--
+  外链中转页（站外跳转确认）
+  由 theme/composables/useExternalGuard.ts 把所有站外 <a> 改写到本页：
+    /Next.html?to=<base64url(目标绝对地址)>&from=<base64url(来源路径)>
+  参数（base64url，无填充；悬停/地址栏不再是一串百分号）：
+    to   必填，目标 URL（只接受 http/https；同源目标直接放行，不停留）
+    from 选填，来源页面路径，用于「返回」按钮在历史栈为空时兜底
+  兼容旧格式：无。to/from 只接受 base64url，非法值落到错误态。
+  独立静态页，不依赖 VuePress 运行时；配色与站点主题变量保持一致
+  （亮 #F2F6FC / 暗 #0d0d0d，品牌 #0070f3 / #3291ff），
+  暗色跟随站点 localStorage['theme-preference']，与 config.ts 首屏脚本同一套逻辑。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<!-- 手机状态栏配色：与站点 build.html / dev.html 保持一致 -->
+<meta name="theme-color" content="#F2F6FC">
+<title>即将离开本站 · Maxbit</title>
+<link rel="icon" href="/favicon.png">
+<script>
+  // 首屏定色，避免暗色闪烁（与站点 config.ts 内联脚本同源逻辑）
+  (function () {
+    var t = localStorage.getItem('theme-preference')
+    var dark = t === 'dark' || (t === null && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    if (dark) document.documentElement.classList.add('dark')
+    var m = document.querySelector('meta[name="theme-color"]')
+    if (m) m.setAttribute('content', dark ? '#0d0d0d' : '#F2F6FC')
+  })()
+</script>
+<style>
+:root {
+  --brand: #0070f3;
+  --brand-strong: #0050b3;
+  --page-bg: #F2F6FC;
+  --card-bg: #ffffff;
+  --soft-bg: #f5f5f5;
+  --text-1: #1a1a1a;
+  --text-2: #4a4a4a;
+  --text-3: #888888;
+  --border: #e5e5e5;
+  --divider: rgba(0, 0, 0, 0.06);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --mono: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  color-scheme: light;
+}
+html.dark {
+  --brand: #3291ff;
+  --brand-strong: #66b0ff;
+  --page-bg: #0d0d0d;
+  --card-bg: #1a1a1a;
+  --soft-bg: #2a2a2a;
+  --text-1: #e5e5e5;
+  --text-2: #a0a0a0;
+  --text-3: #666666;
+  --border: #333333;
+  --divider: rgba(255, 255, 255, 0.06);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+/* DigiFat：与 404 页同款数码字体，用在倒计时数字上 */
+@font-face {
+  font-family: 'DigiFat';
+  src: url('/fonts/digifaw.ttf') format('truetype');
+  font-display: swap;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scrollbar-gutter: stable; height: 100%; }
+body {
+  /* 撑满视口高度，卡片才能真正的垂直居中（min-height:100% 在 html 只有 min-height 时不生效） */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--page-bg);
+  color: var(--text-1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 36px 36px 28px;
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--text-3);
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+.brand:hover { color: var(--brand); }
+.brand svg { width: 15px; height: 15px; }
+
+.head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+.head-icon {
+  flex-shrink: 0;
+  width: 46px; height: 46px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  color: var(--brand);
+}
+.head-icon svg { width: 24px; height: 24px; }
+.title { font-size: 21px; font-weight: 700; line-height: 1.35; }
+.subtitle { font-size: 14px; color: var(--text-2); margin-top: 4px; }
+
+.target {
+  background: var(--soft-bg);
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+.target-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 8px;
+}
+.target-host {
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-1);
+  word-break: break-all;
+}
+.target-url-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 8px; }
+.target-url {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-2);
+  word-break: break-all;
+  max-height: 4.8em;
+  overflow: hidden;
+}
+.copy-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-3);
+  border-radius: 8px;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.copy-btn:hover { color: var(--brand); border-color: var(--brand); }
+.copy-btn svg { width: 15px; height: 15px; }
+.copy-btn.done { color: #18794e; border-color: #18794e; }
+
+.countdown { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.ring { position: relative; width: 56px; height: 56px; flex-shrink: 0; }
+.ring svg { width: 56px; height: 56px; transform: rotate(-90deg); }
+.ring .track { stroke: var(--divider); }
+.ring .bar { stroke: var(--brand); transition: stroke-dashoffset 0.1s linear; }
+.ring-num {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DigiFat', var(--mono);
+  font-size: 24px;
+  color: var(--text-1);
+}
+.countdown-text { font-size: 14px; color: var(--text-2); }
+.countdown-text button {
+  border: none; background: none; padding: 0;
+  color: var(--brand); font-size: 14px; font-family: inherit;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.countdown-text button:hover { color: var(--brand-strong); }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  flex: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 15px; font-weight: 600; font-family: inherit;
+  text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.btn svg { width: 17px; height: 17px; }
+.btn.primary { background: var(--brand); color: #fff; box-shadow: 0 4px 14px color-mix(in srgb, var(--brand) 32%, transparent); }
+.btn.primary:hover { background: var(--brand-strong); transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--text-2); border-color: var(--border); }
+.btn.ghost:hover { color: var(--text-1); border-color: var(--text-3); transform: translateY(-2px); }
+
+.foot {
+  margin-top: 22px; padding-top: 16px;
+  border-top: 1px solid var(--divider);
+  font-size: 12.5px; color: var(--text-3);
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.foot a { color: var(--text-3); text-decoration: none; }
+.foot a:hover { color: var(--brand); }
+.from { font-family: var(--mono); font-size: 11.5px; word-break: break-all; }
+
+.error { text-align: center; padding: 12px 0 4px; }
+.error .title { margin-bottom: 8px; }
+.error p { color: var(--text-2); font-size: 14px; margin-bottom: 22px; }
+
+@media (max-width: 640px) {
+  body { padding: 20px 14px; }
+  .card { padding: 26px 20px 22px; border-radius: 14px; }
+  .title { font-size: 19px; }
+  .target-host { font-size: 17px; }
+  .actions { flex-direction: column; }
+  .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+  .btn:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    Maxbit
+  </a>
+
+  <!-- 正常态 -->
+  <div id="state-go">
+    <div class="head">
+      <div class="head-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+      </div>
+      <div>
+        <h1 class="title">即将离开 Maxbit</h1>
+        <p class="subtitle">你正在前往一个外部网站，请注意甄别内容与安全。</p>
+      </div>
+    </div>
+
+    <div class="target">
+      <div class="target-label">目标站点 / Destination</div>
+      <div class="target-host" id="host">—</div>
+      <div class="target-url-row">
+        <div class="target-url" id="url"></div>
+        <button class="copy-btn" id="copy" type="button" title="复制完整地址" aria-label="复制完整地址">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="countdown">
+      <div class="ring">
+        <svg viewBox="0 0 56 56">
+          <circle class="track" cx="28" cy="28" r="24" fill="none" stroke-width="4"/>
+          <circle class="bar" id="bar" cx="28" cy="28" r="24" fill="none" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="ring-num" id="num">8</div>
+      </div>
+      <div class="countdown-text">
+        <span id="cd-text">秒后自动前往</span>
+        <button type="button" id="pause">暂停</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" id="go" href="#" rel="noopener noreferrer">
+        立即前往
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+      <button class="btn ghost" id="back" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        返回本站
+      </button>
+    </div>
+  </div>
+
+  <!-- 参数缺失 / 非法 -->
+  <div id="state-error" class="error" hidden>
+    <h1 class="title">链接参数无效</h1>
+    <p>没有拿到合法的目标地址（仅支持 http / https 外链）。</p>
+    <div class="actions">
+      <a class="btn primary" href="/">返回首页</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>本站不对外部网站的内容负责</span>
+    <span class="from" id="from"></span>
+  </div>
+
+  <noscript>
+    <div class="error">
+      <p>当前浏览器禁用了 JavaScript，无法自动跳转。</p>
+    </div>
+  </noscript>
+</div>
+
+<script>
+(function () {
+  var TOTAL = 8                       // 自动跳转倒计时（秒），留足反应时间
+  var CIRC = 2 * Math.PI * 24         // 倒计时圆环周长
+
+  var params = new URLSearchParams(location.search)
+
+  // base64url（无填充）→ 原文；非法值走错误态
+  function decodeParam(v) {
+    if (!v) return ''
+    if (!/^[A-Za-z0-9_-]+$/.test(v)) return ''
+    try {
+      var s = v.replace(/-/g, '+').replace(/_/g, '/')
+      while (s.length % 4) s += '='
+      var bin = atob(s)
+      var bytes = new Uint8Array(bin.length)
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+      return new TextDecoder().decode(bytes)
+    } catch (e) { return '' }
+  }
+
+  var raw = decodeParam(params.get('to'))
+  var from = decodeParam(params.get('from'))
+  var target = null
+
+  // 注意：raw 为空时不能 new URL('', base)——那会解析成本页地址，
+  // 同源快速放行就会 location.replace 自己，造成无限刷新
+  if (raw) {
+    try {
+      var u = new URL(raw, location.href)
+      if (u.protocol === 'http:' || u.protocol === 'https:') target = u
+    } catch (e) { /* 非法地址走错误态 */ }
+  }
+
+  // 同源目标没必要停留，直接放行
+  if (target && target.origin === location.origin) {
+    location.replace(target.href)
+    return
+  }
+
+  var bar = document.getElementById('bar')
+  bar.style.strokeDasharray = CIRC
+  bar.style.strokeDashoffset = 0
+
+  if (!target) {
+    document.getElementById('state-go').hidden = true
+    document.getElementById('state-error').hidden = false
+    document.title = '链接参数无效 · Maxbit'
+    return
+  }
+
+  document.getElementById('host').textContent = target.host
+  document.getElementById('url').textContent = target.href
+  var go = document.getElementById('go')
+  go.href = target.href
+  document.title = '前往 ' + target.host + ' · Maxbit'
+  if (from) document.getElementById('from').textContent = '来自 ' + from
+
+  // 返回：有历史就回退；新标签打开（历史栈只有本页）时回到来源页
+  document.getElementById('back').addEventListener('click', function () {
+    if (history.length > 1) history.back()
+    else location.href = from || '/'
+  })
+
+  // 复制完整地址
+  var copyBtn = document.getElementById('copy')
+  copyBtn.addEventListener('click', function () {
+    var done = function () {
+      copyBtn.classList.add('done')
+      setTimeout(function () { copyBtn.classList.remove('done') }, 1200)
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(target.href).then(done, function () {})
+    } else {
+      var ta = document.createElement('textarea')
+      ta.value = target.href
+      document.body.appendChild(ta)
+      ta.select()
+      try { document.execCommand('copy'); done() } catch (e) {}
+      ta.remove()
+    }
+  })
+
+  // 倒计时：页面切到后台自动暂停，回来继续
+  var left = TOTAL * 1000
+  var paused = false
+  var last = Date.now()
+  var num = document.getElementById('num')
+  var cdText = document.getElementById('cd-text')
+  var pauseBtn = document.getElementById('pause')
+
+  function render() {
+    var sec = Math.ceil(left / 1000)
+    num.textContent = sec
+    bar.style.strokeDashoffset = CIRC * (1 - left / (TOTAL * 1000))
+    cdText.textContent = paused ? '已暂停，' : '秒后自动前往'
+    pauseBtn.textContent = paused ? '继续' : '暂停'
+  }
+
+  function jump() { location.replace(target.href) }
+
+  pauseBtn.addEventListener('click', function () {
+    paused = !paused
+    last = Date.now()
+    render()
+  })
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) last = Date.now()
+  })
+
+  render()
+  var timer = setInterval(function () {
+    var now = Date.now()
+    var delta = now - last
+    last = now
+    if (paused || document.hidden) return
+    left = Math.max(0, left - delta)
+    render()
+    if (left <= 0) { clearInterval(timer); jump() }
+  }, 100)
+})()
+</script>
+</body>
+</html>
