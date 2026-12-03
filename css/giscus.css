@@ -7,14 +7,14 @@
   --color-canvas-default: #ffffff;
   --color-canvas-subtle: #f8fafc;
   --color-canvas-inset: #f1f5f9;
-  --color-accent-fg: #0070f3;
-  --color-accent-emphasis: #0070f3;
-  --color-accent-muted: rgba(0, 112, 243, 0.1);
+  --color-accent-fg: #4076BC;
+  --color-accent-emphasis: #4076BC;
+  --color-accent-muted: rgba(64, 118, 188, 0.1);
   --color-border-default: rgba(0, 0, 0, 0.08);
   --color-border-muted: rgba(0, 0, 0, 0.05);
-  --color-btn-primary-bg: #0070f3;
+  --color-btn-primary-bg: #4076BC;
   --color-btn-primary-border: transparent;
-  --color-btn-primary-hover-bg: #0050b3;
+  --color-btn-primary-hover-bg: #4076BC;
   --color-btn-primary-text: #ffffff;
   --color-neutral-muted: rgba(0, 0, 0, 0.04);
   font-family: "HarmonyOS_Regular", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -58,7 +58,7 @@ img.avatar {
 
 .gsc-comment img[alt="avatar"]:hover,
 img.avatar:hover {
-  border-color: #0070f3 !important;
+  border-color: #4076BC !important;
 }
 
 /* === 边框统一 === */
@@ -84,8 +84,8 @@ textarea.gsc-comment-box-textarea {
 
 textarea.gsc-comment-box-textarea:focus {
   background-color: var(--color-canvas-default) !important;
-  border-color: #0070f3 !important;
-  box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.12) !important;
+  border-color: #4076BC !important;
+  box-shadow: 0 0 0 3px rgba(64, 118, 188, 0.12) !important;
   outline: none !important;
 }
 
@@ -117,14 +117,14 @@ textarea.gsc-comment-box-textarea::placeholder {
 
 .gsc-comment-box-tabs > button:hover {
   color: var(--color-fg-default) !important;
-  background: rgba(0, 112, 243, 0.04) !important;
+  background: rgba(64, 118, 188, 0.04) !important;
 }
 
 .gsc-comment-box-tabs > button[aria-selected="true"],
 .gsc-comment-box-tabs > button.color-text-primary {
-  color: #0070f3 !important;
+  color: #4076BC !important;
   font-weight: 600 !important;
-  border-bottom: 2px solid #0070f3 !important;
+  border-bottom: 2px solid #4076BC !important;
   background: transparent !important;
 }
 
@@ -132,14 +132,14 @@ textarea.gsc-comment-box-textarea::placeholder {
 button[type="submit"],
 .btn-primary,
 .Button--primary {
-  background: linear-gradient(135deg, #0070f3, #38bdf8) !important;
+  background: #4076BC !important;
   border: none !important;
   color: #ffffff !important;
   font-weight: 600 !important;
   padding: 8px 20px !important;
   font-size: 13px !important;
   letter-spacing: 0.02em !important;
-  box-shadow: 0 2px 8px rgba(0, 112, 243, 0.25) !important;
+  box-shadow: 0 2px 8px rgba(64, 118, 188, 0.25) !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease !important;
   cursor: pointer !important;
 }
@@ -147,16 +147,16 @@ button[type="submit"],
 button[type="submit"]:hover,
 .btn-primary:hover,
 .Button--primary:hover {
-  background: linear-gradient(135deg, #0050b3, #0070f3) !important;
+  background: #4076BC !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 4px 14px rgba(0, 112, 243, 0.35) !important;
+  box-shadow: 0 4px 14px rgba(64, 118, 188, 0.35) !important;
 }
 
 button[type="submit"]:active,
 .btn-primary:active,
 .Button--primary:active {
   transform: translateY(0) !important;
-  box-shadow: 0 2px 6px rgba(0, 112, 243, 0.2) !important;
+  box-shadow: 0 2px 6px rgba(64, 118, 188, 0.2) !important;
 }
 
 /* === 反应表情 === */
@@ -168,25 +168,25 @@ button[type="submit"]:active,
 }
 
 .gsc-direct-reaction-buttons button:hover {
-  border-color: #0070f3 !important;
-  background-color: rgba(0, 112, 243, 0.06) !important;
+  border-color: #4076BC !important;
+  background-color: rgba(64, 118, 188, 0.06) !important;
 }
 
 .gsc-direct-reaction-buttons button.has-reacted {
-  border-color: #0070f3 !important;
-  background-color: rgba(0, 112, 243, 0.1) !important;
-  color: #0070f3 !important;
+  border-color: #4076BC !important;
+  background-color: rgba(64, 118, 188, 0.1) !important;
+  color: #4076BC !important;
 }
 
 /* === 链接颜色 === */
 a {
-  color: #0070f3 !important;
+  color: #4076BC !important;
   text-decoration: none !important;
   transition: color 0.2s ease !important;
 }
 
 a:hover {
-  color: #0050b3 !important;
+  color: #4076BC !important;
 }
 
 /* === 纸飞机飞行动画 === */
